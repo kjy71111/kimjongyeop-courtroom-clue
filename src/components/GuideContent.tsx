@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { PLACES, SUSPECTS, TECHNIQUES } from '../game/data.ts';
 import { MAX_ASKS, RIVAL_GOAL } from '../game/logic.ts';
+import { isNativeApp } from '../lib/platform.ts';
 
 const TOTAL_CARDS = SUSPECTS.length + TECHNIQUES.length + PLACES.length;
 
@@ -265,14 +266,16 @@ export default function GuideContent({ onClose }: { onClose?: () => void }) {
 
       {/* 하단 버튼 */}
       <div className="sticky bottom-0 z-10 flex items-stretch gap-2 border-t border-navy-700/70 bg-[#0c1526]/95 px-4 py-3 backdrop-blur-sm">
-        <a
-          href="/guide.pdf"
-          target="_blank"
-          rel="noreferrer"
-          className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-navy-500/70 bg-navy-800/80 px-3 py-2.5 text-[12px] font-semibold text-cream-100 transition hover:border-gold-500/40"
-        >
-          <span>📄</span> PDF 설명서 받기
-        </a>
+        {!isNativeApp() && (
+          <a
+            href="/guide.pdf"
+            target="_blank"
+            rel="noreferrer"
+            className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-navy-500/70 bg-navy-800/80 px-3 py-2.5 text-[12px] font-semibold text-cream-100 transition hover:border-gold-500/40"
+          >
+            <span>📄</span> PDF 설명서 받기
+          </a>
+        )}
         {onClose && (
           <button
             type="button"

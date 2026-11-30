@@ -301,7 +301,10 @@ def main():
         time.sleep(1.0)
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch()
+            # CHROME_PATH를 주면 그 브라우저 실행 파일로 띄운다(컨테이너 기본 chromium에
+            # 시스템 라이브러리가 없을 때 자체 완결 빌드를 지정하는 용도).
+            launch_args = {"executable_path": os.environ["CHROME_PATH"]} if os.environ.get("CHROME_PATH") else {}
+            browser = p.chromium.launch(**launch_args)
             for w, h, tag in VIEWPORTS:
                 ctx, page = new_page(browser, w, h, tag)
                 try:

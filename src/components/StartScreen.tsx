@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { SITE, THEMES } from '../game/data.ts';
+import { isNativeApp } from '../lib/platform.ts';
 import { Logo, Pill, SiteLinks } from './ui.tsx';
 import { Modal } from './Modal.tsx';
 import GuideContent from './GuideContent.tsx';
@@ -39,6 +40,8 @@ export default function StartScreen({
   best: BestRecord | null;
 }) {
   const [guide, setGuide] = useState(false);
+  // 앱(WebView) 안에서는 로컬 PDF를 열 수 없어 설명서 모달만 노출한다.
+  const native = isNativeApp();
 
   return (
     <div className="court-bg min-h-[100dvh] w-full">
@@ -113,14 +116,16 @@ export default function StartScreen({
             >
               <span>📖</span> 게임 설명서 · 1분
             </button>
-            <a
-              href="/guide.pdf"
-              target="_blank"
-              rel="noreferrer"
-              className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-navy-600/70 bg-navy-800/70 px-3 py-2 text-[11.5px] font-medium text-cream-200/85 transition hover:border-gold-500/40 hover:text-cream-50"
-            >
-              <span>📄</span> PDF 설명서
-            </a>
+            {!native && (
+              <a
+                href="/guide.pdf"
+                target="_blank"
+                rel="noreferrer"
+                className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-navy-600/70 bg-navy-800/70 px-3 py-2 text-[11.5px] font-medium text-cream-200/85 transition hover:border-gold-500/40 hover:text-cream-50"
+              >
+                <span>📄</span> PDF 설명서
+              </a>
+            )}
           </div>
           <a
             href={SITE.apkUrl}
