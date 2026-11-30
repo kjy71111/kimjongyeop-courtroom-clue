@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { DIM_ICON, PLACES, SUSPECTS, TECHNIQUES, placeById, themeById } from '../game/data.ts';
+import { DIM_ICON, PLACES, SUSPECTS, placeById, themeById } from '../game/data.ts';
 import {
   MAX_ASKS,
   currentPlaceId,
@@ -20,6 +20,7 @@ import TurnLog from './TurnLog.tsx';
 import RevealModal from './RevealModal.tsx';
 import AccusationModal from './AccusationModal.tsx';
 import { Modal } from './Modal.tsx';
+import GuideContent from './GuideContent.tsx';
 import { RivalMeter } from './ui.tsx';
 
 type Tab = 'ask' | 'note' | 'log';
@@ -371,46 +372,8 @@ export default function GameScreen({
         />
       )}
       {helping && (
-        <Modal onClose={() => setHelping(false)} labelledBy="help-title">
-          <div className="p-4">
-            <h2 id="help-title" className="font-serif text-[16px] text-gold-100">
-              이렇게 하면 됩니다
-            </h2>
-            <ol className="mt-2 flex flex-col gap-2 text-[11.5px] leading-relaxed text-cream-200/80">
-              <li>
-                <b className="text-cream-50">1. 주사위</b> — 굴린 눈금만큼 보드판을 이동합니다. 여섯 장소를 한
-                바퀴 도는 구조입니다.
-              </li>
-              <li>
-                <b className="text-cream-50">2. 심문</b> — 도착한 장소에서 용의자 1명 + 수법 1개를 골라
-                심문합니다. 한 턴에 {MAX_ASKS}회.
-              </li>
-              <li>
-                <b className="text-cream-50">3. 반박 카드</b> — 증인이 세 항목(용의자·수법·지금 장소) 중 하나를
-                부정하는 기록 카드 1장을 보여 줍니다. 그 항목은 제외됩니다.
-              </li>
-              <li>
-                <b className="text-cream-50">4. 완전한 반론</b> — 아무도 반박하지 못하면 세 항목이 모두
-                정답입니다. 그때 지목하면 확실합니다.
-              </li>
-              <li>
-                <b className="text-cream-50">5. 이의 있음!</b> — 진범·수법·장소를 골라 지목합니다. 단 한 번,
-                검사 추리도 {100}% 전에.
-              </li>
-            </ol>
-            <div className="mt-3 rounded-lg border border-navy-600/60 bg-navy-900/60 px-3 py-2 text-[10.5px] leading-relaxed text-cream-300/55">
-              증인은 {SUSPECTS.length}명, 수법은 {TECHNIQUES.length}가지, 장소는 {PLACES.length}곳. 매 판 범인·수법·장소가
-              새로 뽑힙니다. 검사는 격턴마다 기록 1장을 확보해 공개하기도 합니다 — 도움도 되지만, 그만큼
-              수사는 빨라집니다.
-            </div>
-            <button
-              type="button"
-              onClick={() => setHelping(false)}
-              className="mt-3 w-full rounded-lg border border-gold-400/60 bg-gradient-to-b from-gold-300 to-gold-500 px-4 py-2.5 text-[13px] font-semibold text-[#241a06]"
-            >
-              알겠습니다
-            </button>
-          </div>
+        <Modal onClose={() => setHelping(false)} labelledBy="guide-title" size="lg">
+          <GuideContent onClose={() => setHelping(false)} />
         </Modal>
       )}
 

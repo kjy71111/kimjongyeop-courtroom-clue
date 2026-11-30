@@ -1,5 +1,8 @@
+import { useState } from 'react';
 import { SITE, THEMES } from '../game/data.ts';
 import { Logo, Pill, SiteLinks } from './ui.tsx';
+import { Modal } from './Modal.tsx';
+import GuideContent from './GuideContent.tsx';
 
 const RULES = [
   {
@@ -35,6 +38,8 @@ export default function StartScreen({
   onStart: () => void;
   best: BestRecord | null;
 }) {
+  const [guide, setGuide] = useState(false);
+
   return (
     <div className="court-bg min-h-[100dvh] w-full">
       <div className="mx-auto flex min-h-[100dvh] w-full max-w-3xl flex-col px-4 pt-8 pb-6 sm:px-6 sm:pt-12">
@@ -100,6 +105,23 @@ export default function StartScreen({
             <span className="font-serif text-[17px] tracking-tight text-[#241a06]">사건 개시</span>
             <span className="ml-2 text-[11px] text-[#4a3a12]">새 사건 파일 열기 →</span>
           </button>
+          <div className="flex w-full max-w-sm items-stretch gap-2">
+            <button
+              type="button"
+              onClick={() => setGuide(true)}
+              className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-navy-600/70 bg-navy-800/70 px-3 py-2 text-[11.5px] font-medium text-cream-200/85 transition hover:border-gold-500/40 hover:text-cream-50"
+            >
+              <span>📖</span> 게임 설명서 · 1분
+            </button>
+            <a
+              href="/guide.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-navy-600/70 bg-navy-800/70 px-3 py-2 text-[11.5px] font-medium text-cream-200/85 transition hover:border-gold-500/40 hover:text-cream-50"
+            >
+              <span>📄</span> PDF 설명서
+            </a>
+          </div>
           <p className="text-[11px] text-cream-300/55">
             {best
               ? `최고 기록 · ${best.rounds}턴 만에 해결 (${best.grade}등급 · ${best.date})`
@@ -124,6 +146,12 @@ export default function StartScreen({
           </p>
         </div>
       </div>
+
+      {guide && (
+        <Modal onClose={() => setGuide(false)} labelledBy="guide-title" size="lg">
+          <GuideContent onClose={() => setGuide(false)} />
+        </Modal>
+      )}
     </div>
   );
 }
