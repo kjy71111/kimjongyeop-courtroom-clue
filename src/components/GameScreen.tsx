@@ -45,7 +45,7 @@ export default function GameScreen({
   const [reveal, setReveal] = useState<Reveal | null>(null);
   const [accusing, setAccusing] = useState(false);
   const [helping, setHelping] = useState(false);
-  const [dice, setDice] = useState<{ value: number; rolling: boolean }>({ value: 6, rolling: false });
+  const [dice, setDice] = useState<{ value: number; rolling: boolean }>({ value: 0, rolling: false });
   const [animPos, setAnimPos] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const [rivalBanner, setRivalBanner] = useState(false);
@@ -203,13 +203,13 @@ export default function GameScreen({
                     ? 'dice-shake border-gold-400/60 bg-gold-500/10'
                     : 'border-navy-600/70 bg-navy-800'
                 }`}
-                aria-label={`주사위 ${dice.value}`}
+                aria-label={`주사위 ${dice.value > 0 ? dice.value : '아직'}`}
               >
-                {['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'][dice.value - 1]}
+                {dice.value > 0 ? ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'][dice.value - 1] : '–'}
               </span>
               <div className="text-[9px] leading-tight text-cream-300/40">
                 <p>주사위</p>
-                <p className="tabular text-[11px] text-cream-200/80">{dice.rolling ? '…' : dice.value}</p>
+                <p className="tabular text-[11px] text-cream-200/80">{dice.rolling ? '…' : dice.value > 0 ? dice.value : '–'}</p>
               </div>
             </div>
           </div>
