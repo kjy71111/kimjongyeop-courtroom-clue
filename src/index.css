@@ -1,0 +1,247 @@
+@import 'tailwindcss';
+
+/* 제목용 명조 — 이 게임에 쓰는 글자만 담은 경량 서브셋(자체 호스팅) */
+@font-face {
+  font-family: 'Case Serif';
+  src: url('/fonts/NotoSerifKR-Bold.subset.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR',
+    system-ui, sans-serif;
+  --font-serif: 'Case Serif', 'Noto Serif KR', 'Nanum Myeongjo', Batang, serif;
+
+  --color-ink-950: #05080f;
+  --color-navy-950: #070d19;
+  --color-navy-900: #0a1120;
+  --color-navy-850: #0d1628;
+  --color-navy-800: #101a2f;
+  --color-navy-700: #1a2742;
+  --color-navy-600: #25395c;
+  --color-navy-500: #34507c;
+
+  --color-gold-50: #fffaf0;
+  --color-gold-100: #fbf3dd;
+  --color-gold-200: #f3e3b8;
+  --color-gold-300: #e8cf8e;
+  --color-gold-400: #d9b25e;
+  --color-gold-500: #b9902f;
+  --color-gold-600: #966f1e;
+
+  --color-cream-50: #fbf8f0;
+  --color-cream-100: #f4ecd9;
+  --color-cream-200: #e7dcc2;
+  --color-cream-300: #d3c4a4;
+
+  --color-crimson-400: #d1546a;
+  --color-crimson-500: #b23b4e;
+  --color-crimson-600: #8e2b3c;
+  --color-crimson-950: #2a0d14;
+
+  --color-jade-300: #9be3d6;
+  --color-jade-400: #6fd3c4;
+  --color-jade-500: #35a99a;
+
+  --color-rose-300: #f5b6c1;
+  --color-rose-400: #ef8a9b;
+
+  --animate-rise: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade: fade 0.4s ease both;
+  --animate-pop: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-flip: flip 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes flip {
+  0% {
+    opacity: 0;
+    transform: perspective(700px) rotateY(-70deg);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(700px) rotateY(0deg);
+  }
+}
+@keyframes dice-shake {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  20% {
+    transform: translate(-3px, -4px) rotate(-12deg);
+  }
+  40% {
+    transform: translate(4px, 2px) rotate(10deg);
+  }
+  60% {
+    transform: translate(-2px, 3px) rotate(-8deg);
+  }
+  80% {
+    transform: translate(3px, -2px) rotate(6deg);
+  }
+}
+@keyframes stamp-in {
+  0% {
+    opacity: 0;
+    transform: scale(2.4) rotate(-14deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.94) rotate(-7deg);
+  }
+  75% {
+    transform: scale(1.04) rotate(-6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
+}
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(217, 178, 94, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(217, 178, 94, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(217, 178, 94, 0);
+  }
+}
+@keyframes token-hop {
+  0% {
+    transform: translateY(-10px) scale(0.9);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #05080f;
+  color: #f4ecd9;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+/* 법정 느낌의 배경 */
+.court-bg {
+  background-color: #05080f;
+  background-image:
+    radial-gradient(1100px 620px at 50% -10%, rgba(37, 57, 92, 0.55), transparent 62%),
+    radial-gradient(700px 420px at 100% 0%, rgba(185, 144, 47, 0.1), transparent 60%),
+    radial-gradient(800px 500px at 0% 100%, rgba(53, 169, 154, 0.07), transparent 60%),
+    linear-gradient(180deg, #070d19 0%, #05080f 100%);
+}
+
+.paper-bg {
+  background-color: #fbf8f0;
+  background-image:
+    radial-gradient(120% 120% at 0% 0%, rgba(231, 220, 194, 0.55), transparent 55%),
+    linear-gradient(180deg, #fdfbf6 0%, #f4ecd9 100%);
+}
+
+.gold-rule {
+  background: linear-gradient(90deg, transparent, rgba(217, 178, 94, 0.7), transparent);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.stamp {
+  animation: stamp-in 0.6s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+.tile-pulse {
+  animation: pulse-ring 1.6s ease-out 2;
+}
+
+.token-hop {
+  animation: token-hop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dice-shake {
+  animation: dice-shake 0.5s ease-in-out infinite;
+}
+
+/* 스크롤바 다듬기 */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(217, 178, 94, 0.35) transparent;
+}
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(217, 178, 94, 0.35);
+  border-radius: 999px;
+}
+
+/* 세로쓰기 장식 */
+.vertical-label {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 0.35em;
+}
+
+button {
+  font-family: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .animate-fade,
+  .animate-pop,
+  .animate-flip,
+  .stamp,
+  .token-hop,
+  .tile-pulse,
+  .dice-shake {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+  }
+}
