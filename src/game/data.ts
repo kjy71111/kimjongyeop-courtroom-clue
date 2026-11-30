@@ -251,7 +251,7 @@ export const SITE = {
   judgeGameLabel: '판사 게임 「당신이 판사라면?」',
   repoUrl: 'https://github.com/kjy71111/kimjongyeop-courtroom-clue',
   apkUrl:
-    'https://github.com/kjy71111/kimjongyeop-courtroom-clue/releases/download/v1.0.0/%EB%B2%95%EC%A0%95%EC%B6%94%EB%A6%AC%EB%B3%B4%EB%93%9C_v1.0.0.apk',
+    'https://github.com/kjy71111/kimjongyeop-courtroom-clue/releases/download/v1.0.0/courtroom-clue-v1.0.0.apk',
   releaseUrl: 'https://github.com/kjy71111/kimjongyeop-courtroom-clue/releases/latest',
 };
 
