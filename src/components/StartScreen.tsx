@@ -122,6 +122,16 @@ export default function StartScreen({
               <span>📄</span> PDF 설명서
             </a>
           </div>
+          <a
+            href={SITE.apkUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="flex w-full max-w-sm items-center justify-center gap-2 rounded-lg border border-jade-500/45 bg-jade-500/10 px-3 py-2.5 text-[11.5px] font-medium text-jade-300 transition hover:border-jade-400/70 hover:bg-jade-500/15"
+          >
+            <span>📱</span>
+            <span>안드로이드 앱(.apk) 받기</span>
+            <span className="text-[10px] text-jade-300/60">인터넷 없이 실행</span>
+          </a>
           <p className="text-[11px] text-cream-300/55">
             {best
               ? `최고 기록 · ${best.rounds}턴 만에 해결 (${best.grade}등급 · ${best.date})`

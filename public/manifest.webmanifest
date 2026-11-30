@@ -1,0 +1,36 @@
+{
+  "id": "/",
+  "name": "이의 있음! 법정 추리 보드",
+  "short_name": "법정 추리 보드",
+  "description": "주사위로 여섯 장소를 누비고, 용의자와 수법을 조합해 심문하며, 검사보다 먼저 진범을 지목하는 1인용 AI 대전 법정 추리 보드게임.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#05080f",
+  "theme_color": "#05080f",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

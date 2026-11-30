@@ -1,0 +1,13 @@
+{
+  "appId": "app.kimjongyeop.courtroomclue",
+  "appName": "법정 추리 보드",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#05080f",
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
