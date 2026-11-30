@@ -130,6 +130,9 @@ export default function StartScreen({
         </div>
 
         <div className="animate-rise mt-auto pt-6">
+          <p className="mb-3.5 text-center text-[12px] font-medium tracking-[0.04em] text-gold-200/85">
+            제작: 김종엽 변호사
+          </p>
           <SiteLinks />
           <p className="mt-3 text-center text-[10.5px] leading-relaxed text-cream-300/35">
             ⚖️ {SITE.homeLabel} · 서울? 아니, 울산에서 만든 법정 게임

@@ -252,10 +252,15 @@ export default function GuideContent({ onClose }: { onClose?: () => void }) {
           </div>
         </section>
 
-        <p className="rounded-lg border border-navy-600/50 bg-navy-900/40 px-2.5 py-2 text-[9.5px] leading-relaxed text-cream-300/40">
-          모든 인물·사건은 창작입니다. 실제 사건·인물과 무관하며, 시중 보드게임의 이름·그림·문구를 쓰지 않은
-          오리지널 게임입니다.
-        </p>
+        <div className="rounded-lg border border-navy-600/50 bg-navy-900/40 px-2.5 py-2">
+          <p className="text-[9.5px] leading-relaxed text-cream-300/40">
+            모든 인물·사건은 창작입니다. 실제 사건·인물과 무관하며, 시중 보드게임의 이름·그림·문구를 쓰지 않은
+            오리지널 게임입니다.
+          </p>
+          <p className="mt-1.5 border-t border-navy-600/40 pt-1.5 text-[10px] font-medium tracking-[0.04em] text-gold-200/75">
+            제작: 김종엽 변호사
+          </p>
+        </div>
       </div>
 
       {/* 하단 버튼 */}

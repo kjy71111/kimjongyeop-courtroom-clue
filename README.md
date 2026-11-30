@@ -4,7 +4,7 @@
 설치 없이 웹에서 바로 실행되며, 매 판 사건·범인·수법·장소가 새로 뽑힙니다.
 
 - 배포: https://kimjongyeop-courtroom-clue.vercel.app
-- 만든 사람: 김종엽 변호사 (법무법인(유한) 안팍 울산분사무소)
+- 제작: 김종엽 변호사
 - 법률 홈페이지: https://kimjongyeop-law.vercel.app · 유튜브 「로툰」: https://www.youtube.com/channel/UCt6xTVYvavZEbFdxDLAVP_Q
 
 ## 게임 규칙

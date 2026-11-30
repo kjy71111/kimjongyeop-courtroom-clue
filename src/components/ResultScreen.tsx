@@ -153,6 +153,10 @@ export default function ResultScreen({
           <SiteLinks />
         </div>
 
+        <p className="mt-3 text-center text-[12px] font-medium tracking-[0.04em] text-gold-200/85">
+          제작: 김종엽 변호사
+        </p>
+
         <div className="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[10.5px] text-cream-300/40">
           <a href={SITE.judgeGameUrl} target="_blank" rel="noreferrer" className="hover:text-gold-300">
             {SITE.judgeGameLabel} ↗
