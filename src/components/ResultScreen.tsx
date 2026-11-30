@@ -17,6 +17,12 @@ export default function ResultScreen({
   const story = storyOf(state);
   const win = state.winner === 'player';
   const [toast, setToast] = useState<string | null>(null);
+  const [flash, setFlash] = useState(true);
+
+  useEffect(() => {
+    const t = window.setTimeout(() => setFlash(false), 1150);
+    return () => window.clearTimeout(t);
+  }, []);
 
   useEffect(() => {
     if (!toast) return;
@@ -159,6 +165,16 @@ export default function ResultScreen({
           <span>수록 사건 {THEMES.length}종 · 매 판 랜덤</span>
         </div>
       </div>
+
+      {flash && (
+        <div className="pointer-events-none fixed inset-0 z-[60] flex items-center justify-center bg-crimson-950/70">
+          <div className="stamp max-w-[86vw] rotate-[-7deg] rounded-xl border-[4px] border-crimson-400 bg-crimson-950/40 px-5 py-3 sm:px-8 sm:py-4">
+            <span className="font-serif text-[26px] leading-none tracking-tight text-gold-100 sm:text-[46px]">
+              이의 있습니다!
+            </span>
+          </div>
+        </div>
+      )}
 
       {toast && (
         <div className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full border border-gold-400/40 bg-navy-800/95 px-4 py-2 text-[12px] text-gold-100 shadow-xl">
