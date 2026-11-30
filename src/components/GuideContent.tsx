@@ -99,8 +99,10 @@ export default function GuideContent({ onClose }: { onClose?: () => void }) {
           <div className="rounded-xl border border-gold-500/40 bg-gold-500/[0.07] p-3">
             <p className="text-[9.5px] tracking-[0.14em] text-gold-300/85">게임 목표</p>
             <p className="mt-1 font-serif text-[13.5px] leading-relaxed text-pretty text-cream-50">
-              봉인된 사건 파일 3장 — <span className="text-gold-200">누가 · 어떻게 · 어디서</span> — 를 먼저
-              밝혀 「이의 있음!」으로 지목하면 승리합니다.
+              봉인된 사건 파일 3장을 먼저 여는 쪽이 이깁니다.
+            </p>
+            <p className="mt-1 text-[11px] leading-relaxed text-pretty text-cream-300/70">
+              누가 · 어떻게 · 어디서 — 세 가지를 모두 밝히고 「이의 있음!」으로 지목하면 승리합니다.
             </p>
             <div className="mt-2 grid grid-cols-3 gap-1.5">
               {[
