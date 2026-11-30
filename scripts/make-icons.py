@@ -155,9 +155,9 @@ def main() -> None:
         rnd = sq.convert("RGBA")
         rnd.putalpha(round_mask.resize((px, px), Image.LANCZOS))
         rnd.save(target / "ic_launcher_round.png")
-        # 적응형 아이콘 전경(안전 영역 안쪽에 그림)
+        # 적응형 아이콘 전경 — 배경 없이 도장만(안전 영역 안쪽), 배경색은 #05080F
         fg = Image.new("RGBA", (px * 2, px * 2), (0, 0, 0, 0))
-        art = icon(512, art_fraction=0.60).convert("RGBA").resize((int(px * 1.35), int(px * 1.35)), Image.LANCZOS)
+        art = stamp_layer(px * 2 / 512 * 0.66)
         fg.alpha_composite(art, ((px * 2 - art.width) // 2, (px * 2 - art.height) // 2))
         fg.save(target / "ic_launcher_foreground.png")
 
