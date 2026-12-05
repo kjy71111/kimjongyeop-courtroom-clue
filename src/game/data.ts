@@ -249,6 +249,10 @@ export const SITE = {
   youtubeLabel: '유튜브 · 로툰',
   judgeGameUrl: 'https://kimjongyeop-judge-game.vercel.app/',
   judgeGameLabel: '판사 게임 「당신이 판사라면?」',
+  noteUrl: 'https://kimsabu-note.vercel.app/',
+  noteLabel: '김사부 노트 · 개인 메모장',
+  programsUrl: 'https://kimjongyeop-law.vercel.app/programs',
+  programsLabel: '전체 프로그램 11가지',
   repoUrl: 'https://github.com/kjy71111/kimjongyeop-courtroom-clue',
   apkUrl:
     'https://github.com/kjy71111/kimjongyeop-courtroom-clue/releases/download/v1.0.0/courtroom-clue-v1.0.0.apk',

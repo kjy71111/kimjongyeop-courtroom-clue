@@ -73,6 +73,8 @@ export function SiteLinks({ compact = false }: { compact?: boolean }) {
   const links = [
     { href: SITE.homeUrl, icon: '⚖️', label: SITE.homeLabel, sub: 'kimjongyeop-law' },
     { href: SITE.youtubeUrl, icon: '▶', label: SITE.youtubeLabel, sub: '판례를 그리다' },
+    { href: SITE.noteUrl, icon: '📝', label: SITE.noteLabel, sub: '새로 나온 개인 메모장' },
+    { href: SITE.programsUrl, icon: '🗂', label: SITE.programsLabel, sub: '만든 프로그램 모아 보기' },
   ];
   return (
     <div className={compact ? 'flex flex-wrap items-center gap-2' : 'grid gap-2 sm:grid-cols-2'}>
