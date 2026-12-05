@@ -4,6 +4,7 @@ import { isNativeApp } from '../lib/platform.ts';
 import { Logo, Pill, SiteLinks } from './ui.tsx';
 import { Modal } from './Modal.tsx';
 import GuideContent from './GuideContent.tsx';
+import { countDownload, SiteStatsLine } from './SiteStats.tsx';
 
 const RULES = [
   {
@@ -121,6 +122,7 @@ export default function StartScreen({
                 href="/guide.pdf"
                 target="_blank"
                 rel="noreferrer"
+                onClick={() => countDownload('pdf')}
                 className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-navy-600/70 bg-navy-800/70 px-3 py-2 text-[11.5px] font-medium text-cream-200/85 transition hover:border-gold-500/40 hover:text-cream-50"
               >
                 <span>📄</span> PDF 설명서
@@ -131,6 +133,7 @@ export default function StartScreen({
             href={SITE.apkUrl}
             target="_blank"
             rel="noreferrer"
+            onClick={() => countDownload('apk')}
             className="flex w-full max-w-sm items-center justify-center gap-2 rounded-lg border border-jade-500/45 bg-jade-500/10 px-3 py-2.5 text-[11.5px] font-medium text-jade-300 transition hover:border-jade-400/70 hover:bg-jade-500/15"
           >
             <span>📱</span>
@@ -145,7 +148,8 @@ export default function StartScreen({
         </div>
 
         <div className="animate-rise mt-auto pt-6">
-          <p className="mb-3.5 text-center text-[12px] font-medium tracking-[0.04em] text-gold-200/85">
+          <SiteStatsLine />
+          <p className="mt-3 mb-3.5 text-center text-[12px] font-medium tracking-[0.04em] text-gold-200/85">
             제작: 김종엽 변호사
           </p>
           <SiteLinks />
